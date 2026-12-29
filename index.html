@@ -388,21 +388,6 @@ footer{padding-block:3rem 6rem;border-top:1px solid var(--line);margin-top:3rem;
 .top.on{transform:scale(1)}
 .top:hover{transform:scale(1.1) translateY(-3px)}
 
-/* cookie */
-.ck{position:fixed;inset-inline:1rem;inset-block-end:1rem;z-index:90;max-width:560px;margin-inline:auto;background:var(--surf);border:1px solid var(--line);border-radius:28px;padding:1.3rem 1.4rem;box-shadow:var(--sh),0 0 0 6px color-mix(in srgb,var(--accent2) 12%,transparent);transform:translateY(160%);transition:transform .8s cubic-bezier(.2,1.2,.4,1)}
-.ck.on{transform:none}
-.ck h4{font-size:1.3rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
-.ck h4 span{display:inline-block;animation:wig 3s infinite}
-.ck p{color:var(--mute);font-size:.95rem;margin-bottom:.9rem}
-.ck .row{display:flex;flex-wrap:wrap;gap:.5rem}
-.ck .btn{padding:.55rem 1.1rem;font-size:.92rem}
-.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;background:rgba(15,5,40,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.35s}
-.modal.on{opacity:1;visibility:visible}
-.modal .box{width:min(520px,100%);background:var(--surf);border-radius:30px;padding:1.6rem;box-shadow:var(--sh);transform:scale(.9) translateY(30px);transition:.5s cubic-bezier(.3,1.5,.5,1);max-height:90vh;overflow:auto}
-.modal.on .box{transform:none}
-.ck-opt{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--line)}
-.ck-opt small{display:block;color:var(--mute)}
-
 .toast{position:fixed;inset-inline:0;inset-block-start:84px;margin-inline:auto;width:max-content;max-width:90%;z-index:120;background:var(--ink);color:var(--bg);padding:.7rem 1.3rem;border-radius:99px;font-weight:700;transform:translateY(-200%);transition:.5s cubic-bezier(.3,1.4,.5,1);box-shadow:var(--sh)}
 .toast.on{transform:none}
 
@@ -518,14 +503,13 @@ html[data-motion=off] .slogan .bright{opacity:1}
 .step .bulb{color:var(--accent-t);font-size:2rem}
 .hub .e{display:inline-flex}.hub .e .i{width:3.2rem;height:3.2rem;stroke-width:1.4}
 .dr-hub .e{color:var(--accent-t);display:inline-flex}
-.tabs button,.lk,.p-head h2,.ck h4{display:inline-flex;align-items:center;gap:.5rem}
+.tabs button,.lk,.p-head h2{display:inline-flex;align-items:center;gap:.5rem}
 .lk i{display:inline-flex}.ib .i{width:1.2rem;height:1.2rem}
 .rps button .i{width:2.6rem;height:2.6rem;stroke-width:1.5}
 .mem button .i{width:2rem;height:2rem}
 .big .i{width:3rem;height:3rem}
 .stars .i,.tc-badge .i{width:1em;height:1em;color:#f5a623;vertical-align:-.12em}
 .p-head h2 span{display:inline-flex;color:var(--accent-t)}.p-head h2 .i{width:1.5rem;height:1.5rem}
-.ck h4 .i{width:1.5rem;height:1.5rem;color:var(--accent-t)}
 .dr-ft a,.dr-ft span{display:flex;align-items:center;gap:.5rem}
 .c-item .ico .i{width:1.5rem;height:1.5rem}
 .wa .w .i{display:none}
@@ -606,7 +590,6 @@ html[dir=rtl] .hub .ar{transform:scaleX(-1)}
   <div class="pref"><span data-i18n="pref.accent">Brand mood</span>
     <div class="dots" id="accentDots"><button data-ac="red" style="background:#F5200F" aria-pressed="false" aria-label="red"></button><button data-ac="purple" style="background:#4C14D6" aria-pressed="false" aria-label="purple"></button><button data-ac="duo" style="background:linear-gradient(135deg,#F5200F,#4C14D6)" aria-pressed="false" aria-label="duo"></button></div></div>
   <div class="pref"><span data-i18n="pref.motion">Animations</span><button class="sw" id="motionSw" aria-pressed="true" data-i18n-aria="pref.motion"></button></div>
-  <div class="pref"><span data-i18n="pref.cookies">Cookies</span><button class="btn btn-g" id="ckReopen" style="padding:.4rem 1rem" data-i18n="ck.manage">Manage</button></div>
   <div class="dr-ft">
     <a href="https://wa.me/201270193544" target="_blank" rel="noopener"><span data-ic="whats"></span> WhatsApp · 01270193544</a>
     <a href="mailto:start.mind.official@gmail.com"><span data-ic="mail"></span> start.mind.official@gmail.com</a>
@@ -732,23 +715,6 @@ html[dir=rtl] .hub .ar{transform:scaleX(-1)}
 </a>
 <button class="ib top" id="toTop" data-i18n-aria="aria.top">↑</button>
 
-<div class="ck" id="ck" role="dialog" aria-labelledby="ckT">
-  <h4 id="ckT"><span data-ic="cookie"></span><span data-i18n="ck.h">We respect your privacy</span></h4>
-  <p data-i18n="ck.p">We use essential cookies so the site works, and we ask before anything else. Choose what suits you — change it anytime.</p>
-  <div class="row">
-    <button class="btn btn-p" data-ck="all" data-i18n="ck.all">Accept all</button>
-    <button class="btn btn-g" data-ck="ess" data-i18n="ck.ess">Essential only</button>
-    <button class="btn btn-g" data-ck="cus" data-i18n="ck.cus">Customize</button>
-  </div>
-</div>
-<div class="modal" id="ckModal"><div class="box" role="dialog" aria-modal="true">
-  <h3 style="font-size:1.6rem;margin-bottom:.5rem" data-i18n="ck.cus">Customize</h3>
-  <div class="ck-opt"><div><b data-i18n="ck.o1">Essential</b><small data-i18n="ck.o1d">Run the site and keep your preferences.</small></div><button class="sw" aria-pressed="true" disabled></button></div>
-  <div class="ck-opt"><div><b data-i18n="ck.o2">Analytics</b><small data-i18n="ck.o2d">Understand usage so we can improve.</small></div><button class="sw" data-ckt aria-pressed="false"></button></div>
-  <div class="ck-opt"><div><b data-i18n="ck.o3">Preferences</b><small data-i18n="ck.o3d">Remember your language and theme.</small></div><button class="sw" data-ckt aria-pressed="false"></button></div>
-  <div class="ck-opt"><div><b data-i18n="ck.o4">Marketing</b><small data-i18n="ck.o4d">Offers relevant to your interests.</small></div><button class="sw" data-ckt aria-pressed="false"></button></div>
-  <div style="display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap"><button class="btn btn-p" id="ckSave" data-i18n="ck.save">Save my choices</button><button class="btn btn-g" id="ckCancel" data-i18n="ck.cancel">Cancel</button></div>
-</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -783,7 +749,6 @@ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
 contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 facebook:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
-cookie:'<path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/>',
 pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 calculator:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
 ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
@@ -839,23 +804,8 @@ add('pref.auto','تلقائي','أوتوماتيك','Auto');
 add('pref.size','حجم الخط','حجم الخط','Text size');
 add('pref.accent','لون الهوية','لون الهوية','Brand mood');
 add('pref.motion','الحركة والأنيميشن','الحركة والأنيميشن','Animations');
-add('pref.cookies','الكوكيز','الكوكيز','Cookies');
 add('wa.t','كلّمنا على واتساب','كلّمنا واتساب','Chat on WhatsApp');
 add('ft.about','مؤسسة تعليمية افتراضية، من مصر لكل العالم. بدأنا عام ٢٠١٥ ولم نتوقف عن السؤال.','مؤسسة تعليمية أونلاين، من مصر لكل العالم. بدأنا سنة ٢٠١٥ ومن ساعتها ما بطلناش نسأل.','A virtual learning institution, from Egypt to the world. Started in 2015, never stopped asking.');
-
-/* cookies */
-add('ck.h','نحترم خصوصيتك','بنحترم خصوصيتك','We respect your privacy');
-add('ck.p','نستخدم ملفات الكوكيز الضرورية ليعمل الموقع، ونسألك قبل أي شيء آخر. اختر ما يناسبك، وبإمكانك تغييره في أي وقت.','بنستخدم كوكيز ضرورية عشان الموقع يشتغل، وبنسألك قبل أي حاجة تانية. اختار اللي يريّحك وتقدر تغيّره وقت ما تحب.','We use essential cookies so the site works, and we ask before anything else. Choose what suits you — change it anytime.');
-add('ck.all','قبول الكل','موافق على الكل','Accept all');
-add('ck.ess','الضرورية فقط','الضروري بس','Essential only');
-add('ck.cus','تخصيص','خصّص','Customize');
-add('ck.manage','إدارة','إدارة','Manage');
-add('ck.o1','ضرورية','ضرورية','Essential');add('ck.o1d','تشغيل الموقع وحفظ تفضيلاتك.','تشغيل الموقع وحفظ تفضيلاتك.','Run the site and keep your preferences.');
-add('ck.o2','تحليلات','تحليلات','Analytics');add('ck.o2d','نفهم كيف يُستخدم الموقع لنحسّنه.','نفهم الموقع بيتستخدم إزاي عشان نحسّنه.','Understand usage so we can improve.');
-add('ck.o3','تفضيلات','تفضيلات','Preferences');add('ck.o3d','نتذكّر لغتك ومظهرك.','نفتكر لغتك ومظهرك.','Remember your language and theme.');
-add('ck.o4','تسويق','تسويق','Marketing');add('ck.o4d','عروض ملائمة لاهتماماتك.','عروض تناسب اهتماماتك.','Offers relevant to your interests.');
-add('ck.save','حفظ اختياراتي','احفظ اختياراتي','Save my choices');add('ck.cancel','إلغاء','إلغاء','Cancel');
-add('ck.done','تم حفظ تفضيلات الكوكيز ✓','اتحفظت تفضيلات الكوكيز ✓','Cookie preferences saved ✓');
 
 /* hero */
 add('hero.p1','افتراضية · منذ ٢٠١٥','أونلاين · من سنة ٢٠١٥','Virtual · Since 2015');
@@ -1257,7 +1207,7 @@ const dr=$('#drawer'),sc=$('#scrim');
 function openDrawer(){dr.classList.add('on');sc.classList.add('on');dr.setAttribute('aria-hidden','false');$('#menuBtn').setAttribute('aria-expanded','true');document.body.classList.add('lock')}
 function closeDrawer(){dr.classList.remove('on');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');if(!openId)document.body.classList.remove('lock')}
 $('#menuBtn').onclick=openDrawer;$('#menuClose').onclick=closeDrawer;sc.onclick=closeDrawer;
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ckModal').classList.contains('on'))$('#ckModal').classList.remove('on');else if(openId)closePanel();else closeDrawer()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(openId)closePanel();else closeDrawer()}});
 
 /* language + prefs */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
@@ -1271,14 +1221,6 @@ $('#sizeSeg').onclick=e=>{const b=e.target.closest('[data-fs]');if(b){document.d
 $('#accentDots').onclick=e=>{const b=e.target.closest('[data-ac]');if(b){document.documentElement.dataset.accent=b.dataset.ac;$$('#accentDots button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 $('#motionSw').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.documentElement.dataset.motion=on?'on':'off'};
 
-/* cookies */
-const ck=$('#ck'),ckm=$('#ckModal');
-function ckDone(){ck.classList.remove('on');ckm.classList.remove('on');toast(t('ck.done'))}
-ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;if(b.dataset.ck==='cus')ckm.classList.add('on');else{$$('[data-ckt]').forEach(s=>s.setAttribute('aria-pressed',b.dataset.ck==='all'));ckDone()}});
-$$('[data-ckt]').forEach(s=>s.onclick=()=>s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true'));
-$('#ckSave').onclick=ckDone;$('#ckCancel').onclick=()=>ckm.classList.remove('on');
-$('#ckReopen').onclick=()=>{closeDrawer();ck.classList.add('on')};
-
 /* contact form */
 $('#cform').onsubmit=e=>{e.preventDefault();const m=`${t('con.hello')} ${$('#cName').value}\n${t('con.int2')}: ${$('#cInt').value}\n\n${$('#cMsg').value}`;window.open('https://wa.me/201270193544?text='+encodeURIComponent(m),'_blank','noopener')};
 
@@ -1286,7 +1228,6 @@ $('#cform').onsubmit=e=>{e.preventDefault();const m=`${t('con.hello')} ${$('#cNa
 $('#yr').textContent=new Date().getFullYear();
 $$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));applyTheme();setLang('en');
 setTimeout(()=>$('#splash').classList.add('done'),2300);
-setTimeout(()=>ck.classList.add('on'),4200);
 
 </script>
 </body>
